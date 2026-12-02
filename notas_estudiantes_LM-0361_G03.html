@@ -19,7 +19,7 @@
   #msg { margin-top:12px; color:#b91c1c; min-height:1.2em; }
   #out { margin-top:8px; }
   .name { font-weight:700; font-size:1.05rem; margin:8px 0 10px; }
-  .hero { margin-top:14px; border-radius:12px; padding:16px 18px; text-align:center; border:1px solid rgba(0,0,0,.08); }
+  .hero { background:#f3f4f6; margin-top:14px; border-radius:12px; padding:16px 18px; text-align:center; border:1px solid rgba(0,0,0,.08); }
   .hero .big { font-size:1.9rem; font-weight:800; letter-spacing:.2px; }
   .hero .cap { font-size:.85rem; margin-top:2px; color:#374151; }
   .bar { height:8px; background:var(--line); border-radius:99px; margin:14px 0 4px; overflow:hidden; }
@@ -33,15 +33,16 @@
   tr.pend td { color:#9ca3af; }
   .det { display:block; color:var(--muted); font-size:.8rem; }
   .chip { display:inline-block; min-width:64px; text-align:center; padding:2px 8px; border-radius:6px; font-weight:600; }
+  .foot.small { font-size:.7rem; margin-top:8px; }
   .foot { margin-top:14px; font-size:.78rem; color:var(--muted); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1 id="title"></h1>
-  <p class="sub">Ingrese su carné institucional para ver su desglose.</p>
+  <p class="sub">Ingrese su carné institucional para ver su nota y su desglose.</p>
   <form id="f" autocomplete="off">
-    <input id="carne" placeholder="Carné (ej. C1A234)" maxlength="20" required aria-label="Carné">
+    <input id="carne" placeholder="Carné (ej. Z1Z234)" maxlength="24" required aria-label="Carné">
     <button id="go" type="submit">Consultar</button>
   </form>
   <div id="msg" role="alert"></div>
@@ -49,14 +50,15 @@
 </div>
 
 <script>
-const DATA = {"title": "Consulta de notas · LM-0361 · Grupo 03", "salt": "/dfmDdW2B1hZwpVQq/rP9g==", "iters": 200000, "updated": "16/11/2026", "components": [{"id": "rtp", "label": "Asignaciones (RTP Total)", "max": 25.0, "group": "Asignaciones", "evaluated": true}, {"id": "ic1", "label": "In-Class #1", "max": 15.0, "group": "In-Class", "evaluated": true}, {"id": "ic2", "label": "In-Class #2", "max": 15.0, "group": "In-Class", "evaluated": false}, {"id": "ooc", "label": "Out of Class", "max": 20.0, "group": "Out of Class", "evaluated": false}, {"id": "p1", "label": "Parte 1", "max": 5.0, "group": "Proyecto", "evaluated": true}, {"id": "p2", "label": "Parte 2", "max": 5.0, "group": "Proyecto", "evaluated": false}, {"id": "p3", "label": "Parte 3", "max": 10.0, "group": "Proyecto", "evaluated": false}, {"id": "p4", "label": "Parte 4", "max": 5.0, "group": "Proyecto", "evaluated": false}], "scale": {"min": -19.075, "mid": -15.170833333333334, "max": -12.450000000000003}, "students": [{"id": "34c43bb8d8bf2b530951024ec12da0e5", "iv": "56NFDdauTJ8HqI9A", "ct": "9BlK4io/wC4sCeUwaQmrUL/14csEOxBQXh4AVICes9+tmbAYdnXWBKZ21isfiorzKanycBc3W09Q74lhRcs79vQhZHSBxhm0yRP8qDJbxZ6o/zhUxCdeMRrVbcE/4Cvuu5NJW/EvnLwIEbsH1fLsXvxUWbqpiCpU2+kdf5DZ"}, {"id": "cbc44b8b9bec3daca8414fa43a8e64f0", "iv": "UZ14/oDoltmLvsMf", "ct": "mVMaAU78ZUyD5FkLuDHOblQH2dHsKHBf1MT9AOUf6SKNYq5c3sg5VbczrlA+qGWopFDwGmlCgxmPt7wcDHq4If1aFP1vhAiNMCfnjbfzHJJyrnyaXJTGT2RL0ze7eY1hr762l2ciwF12VEt8Lkjl7QvmUE/4gWT7VHPojfTr6c+qSNyylqUZWyqskVYCu4EnzlgaMR+p+sU="}, {"id": "5df6ed2a901117961c36f62dc95d7548", "iv": "QxzPHcAKkvl4zZiT", "ct": "7CfzMfXUilDFdGbnQHptSIr51pMy0x7uUPY+tCNf7UBLVajkTIflen3WaMvTOTiknWoAL6d6bl7cPwIqWTP6h7MjaW5C8XljaO0m5IXEr8YCVlAU4fU88ZT6r8XDJ7pS8ywD8VubSgp0JoFG2j3KBwOOZ9W08P1leO9hes4fAq+6LzTKtr4dpJ1vyMngjBJjLduldcvkg7XP"}, {"id": "be9f5a6c8169a794ac1b4fe0478a9529", "iv": "AdzerR1DUONl5A5T", "ct": "YyVfXjRyCyeWWXDFMb4GkYwuVumwY8ybVsiU/XWEWEnV4MP2pAhDYu3P/IYzgmGIIshiw13QonWmKHEPRfrLZPOi1CxFXiMZSI5Qlx85LG3XzsDeooVPeL+LqC2X/zQoUyaGHPTpYSny9cEAYoBB1WG7TM9NfWI52iJLMomY8wxvCpOuFfyPojZDAuSMt47BMGUozTVqGI6f"}, {"id": "6258d651742a2efb7bb1cc18fec41460", "iv": "BJJLDwUZcQXQZHKF", "ct": "zSeFXmBY/4Xf1HihOAJSWt2oLYRbirbXB8CrGgrKepbLa/PzUmiaLWth2uarES5ii0T1e3m3X9S2L0PEwQYa0Uhv/OnH9C0ErOj6/1banhelbYgRwIOCdhVQ1PFRLaoe7Zja9MipI9VnfZfBdkgtLbXMYmvPDnfiCMk0WwFfUoCrW5WMiP5v7ISCQmZ/qPVjcH7Oq8tvxmTY"}, {"id": "22dd4f765ea7aede63b76a4f72756d43", "iv": "Ngrgze3B0IWLl07r", "ct": "yHsaBBgVTuukvTFa+6RnZwZ1j0oEKcQ55/I60elHWRDSAELSqcFRfDYqGe7jfhkKc4+Dotv1c6092S2J+iG/MQaoXbQhfcAVSbiZQoP2zk1S2jDRRbF6to2hFrXA0oX0AhnUn/MCf4KvfjfIwP/Sn7g2GmhG3fBGPNY2nV9X+9vuzHTe2g+5Gw0dpe01HE1B/D7q9VaBYUwg"}, {"id": "a662a2b9713690fc08bbc93f6b0eb261", "iv": "LoPTCl+2q5acT/wF", "ct": "L5/FvcGI8jYbs4p6DTluG/if/lxWWkGUxB4tEGExabtc1cG7UZrUWb0VY/JfRmTHeQQqCXSIcaMmnQ9+Nyq3+Oc5azRQ41xOfWjH7YPz+N3oeedwYz3objEil3ObuAycz+OuaA37fpx8HctFol36rervcFDaeP2H/SzbiYUBijmQru5acdRmS15xeIqDoqsgfummfn5t+oxUY/xKTwupeWLetsQ="}, {"id": "0a578c0c6e2f68240bcc967de9dc1b63", "iv": "jFT4jjSxbQf/ZT88", "ct": "Fs8K7ylHnHV4A24ta4uIX28N/+2eQ+zfMEuVM+RCDfUZ07Q9eIqsDrM7onJDSCnl47V1mIVxx5VUjMLgEjDqIGYKUsSw1QOMGXhRBBJYSL8jnKj+K2kX0BZl38XjDXH+Usn0qInkH1e8Lqvl0fQgLLWaFBR5QIqpT3mjFq0lTkilJ4883eUk7f/T0IkFmh4NHGZCv51updjoBVVDcZv9QPyTCfdw"}, {"id": "a4ea7c7a94e3ad41c394c64327ed359d", "iv": "lM2Q4ejAnTrJyEUG", "ct": "08b6bF1CIkR+l8zWbLKTAnhp8D8RUNC08GcVQ30l9vC389T37UXnIjIy7QW4EVxwh0vV6Yt+NepyESWxDeTUyBWRkaTZLAf2Zm0RWmeH7laOmoOCgRGEOib9w+ph4WZNgIRxx7oJ6583T7CNtanRYB8VMXHUg0cP1KhEEFeRI7+ZGN77GxGJUCE6XUwwx6bwjjZMmx10xZE6Ga4GAqBeQGKEM5s="}, {"id": "bd1fa447a6bc9c750137a7ccc1b51542", "iv": "69wrsRCGf1A4lPHv", "ct": "SxFHvBnyC66aMCUqFDyrb8fJAUTM4G3hBylthXaxIN3Symw0ujsb5vLDXfurtbE4G4n70VPuAK484GkWb9Pgi/rt29qTUz/l0efsvmuP+XHukZLSLm/JTCnZzTNaZbSc6ojf8mJsjtzX7sth9wFAiFAAQ1N0qK4v13sYO8LM0gjNGEU3VJDFSZa3lmMGyEPHowL8whHCAG+XZ15qzLgl5zgBIpc="}, {"id": "fdb4dd05dc08a64a025f9443ed2a6ded", "iv": "dIEM3IqlXz/OD6QG", "ct": "yVg3PaEsrx1655XcQ9ZH2ywQ2OIQMDCYMGYHx1N5X6DLYCntK6ujYaB7aBK0tfvpOd/q1ZzkFbxl1mJrfpQUEmJlhSNr0lii8udntsadXMWRHTKZ5ZlMJtpn8RzJX5j/Ddgruy5gEsK6+BTctTi44cHk7V+czHBvb2SJWpnBtRyJwd33F3iZJ50LE+UBZj3rRRIPsqZkrZg="}, {"id": "daf1e23c1f4a08d6a124e19fcd205a76", "iv": "modgQILmqtvN/2rr", "ct": "zgl8//sut2bR53QCErOm0wlXaadAT5JvAdL8BHC5O5UtHC6JZ31MvVL6nWhnw/5hP19mBEcpTTQGY9XPpuK+zJTXDsgA5Jvj4MJf27/Xh47mNdZy+4nnGJ5kOsvJq9psamHiq34Ne5a/WX6hP807yPJjC07+vWcXIKZpDni491KsKvO2wdEFv0G9hzUDHor9PqCB4Ul5IheLva76vGU6Vnc76/MA"}, {"id": "2c3ca484caee6993fee67c00bb1894dc", "iv": "CE49aK9ZLG3/8cM1", "ct": "hmJK1BZB8gW7I0vEQFrX+7NMQIRy0a/r40uvU0PFedWoGFhlIBXIb8qs2pM/nrlj8kAeshFJUZAjQm3Ob5/rESxTvCF+BCi/U89svbFuBBKdjZSde4pULffvz1oF2ZYlcNWP+GxHOwCNN72ebN+GRMjeSpm82uwBWg0B2W+M8nAeBAEbdQL3uz3HNzRmwqw+bYbk3wJVUsmLUTtAdzmWJ3w563A="}]};
+const DATA = {"title": "Consulta de notas · LM-0361 · Grupo 03", "salt": "OZgwSt2hPuGoVoyBRtV18Q==", "iters": 200000, "updated": "02/12/2026", "components": [{"id": "rtp", "label": "Asignaciones (RTP Total)", "max": 20.0, "group": "Asignaciones", "evaluated": true, "note": "Cada asignación se califica sobre 10; el bloque vale 20 puntos del curso."}, {"id": "ic1", "label": "In-Class #1", "max": 15.0, "group": "In-Class", "evaluated": true}, {"id": "ic2", "label": "In-Class #2", "max": 15.0, "group": "In-Class", "evaluated": true}, {"id": "ooc", "label": "Out of Class", "max": 20.0, "group": "Out of Class", "evaluated": true}, {"id": "p1", "label": "Parte 1", "max": 5.0, "group": "Proyecto", "evaluated": true}, {"id": "p2", "label": "Parte 2", "max": 10.0, "group": "Proyecto", "evaluated": true}, {"id": "p3", "label": "Parte 3", "max": 10.0, "group": "Proyecto", "evaluated": true}, {"id": "p4", "label": "Parte 4", "max": 5.0, "group": "Proyecto", "evaluated": true}], "scale": {"min": 0, "mid": 0, "max": 0}, "students": [{"id": "4213df0770e15b6f225d20ea4eac14e3", "iv": "ftjaC+NG02lpWcWG", "ct": "bR0KQMl1IpJf2nVgeCPwpCG3kjLi6G/3S1KEZpn6F9Jx/pkfLzO+e5cc4WsEO1odt+zPa1akJv/AFoWc+lXOgusE6vYJ1l8FmHPq5Oe7cXYvBo13XdCSZBxeSn/5SjYTqL0CWjg7guAJvVfK5xaQFjw6B+LYCiuJdk1/2mmFO77Hq6OwGwQl6okmjw=="}, {"id": "6df84a65c8b342270a988e1cc603c83e", "iv": "QHPFRbnhygAd5N2b", "ct": "EazKhMvNjegjBIMXIJhTnseKPZqogOaCuJs+QbjLgwNiamRLyZc/RkEozJivMPOon5RFjQla0g7AGDPSS+bI/9YpeiPAqg3Ll1wSbmaj0U2BY99xIIg3BK87KbBB6fjNrVpqY48Kmy1ZJioV2TwujFAUdbhnk5QqGt/r+WyCxJjafAvTMC3GuVNbI7HjBWJuYGcXT6O+UgstWCmXe6LuXYg2TlZ7CmjTogz17hbz+VU8h0ouQULOIC3MhgmqCzPonDL5c4OSoWh2qJE="}, {"id": "f7cff01e37131617ad20924c67b17f40", "iv": "460YD8kLjgyoAqRE", "ct": "Zk5b5V7ceEZKYmQMuSnuKC8OMbc+IsAWz2biOyYZYi7qVKZnYLF5C8t/EgNd5OUqg2SNGZ1yTs5nXv3PpSbPdFCUMxpLj8RrSZGw6SDR0vyK2mX55o6dYzmN9c2kTSDVy8L6dbzIAmJGqFLR3rMDV/9tb8APCj9fVYdjdtmc9SNPvTWDAzDbleeQAWDMsr0ljxDIVsVeIJzwmFEZ+yZdd0LyviYFijY0EKd8Cab8cO3U0Y3QFnKox2xQwnA3i4lEWmNudAtMRIEZ02g="}, {"id": "ed5a4dd3c276c95c01026f64d56056dd", "iv": "SyKjrhs8j0aQiUAS", "ct": "tMm5eU66ncQ6Jd5RK7DnFKH49fvFagNOy5cm+faQjeKJeik2qE7veOsq38giwp6Kxrs8FTp+bze6a5LrsleT/4KL9OxQrwwTEj7o9teN0Hm0tPirYrnNSI7CqcsAyXtOwD+9gzJKT0zbnw5ujvkfueqR83liieW1rkNsoHZav3313c3AiSHux14eiz8Yz9nGMeqwgj2ktmtA4QmhZOOQ1TD38Mpv2zqmxMAw9ynxzFu8ns48Z7ONWAGitcKAwMxT9/ZZaxorF9wY"}, {"id": "a8147bfc2d5e6014c9ed3bc0383586be", "iv": "bS2uS8HtYqZBtYun", "ct": "E4Ka0pngMZDGxRPuypKxfFe6p84StGPnjsY9gnWDV388xDXdQ9bDleIEEqZfXFQp4d3wG/HCXrRnVOp65aWx6H/JPCA/BXXmzl7qkqHfaD459surdzpcm7Qx2mreQWVDJ6gMeHuVnVzNAoukqP9+GOE25qf5MehH3DrKVf4TmlZ3fkIyHIOTy/Wrck2piD7lFuytqpGVwrLdNUq0fEQXnBKs7FE/dN3Aqxxohk013RB+CmgfhWTqtFXzDxXHjQxFfYQAzAiY0OrdAeeP"}, {"id": "ff9861e3bcf429e2d2bbbfb46d3b72d8", "iv": "0SMqOc0nomN3n0j7", "ct": "bRQUJPH9Svi2Cgpcm67nogdebNX4Ro+/aZH1xY8UJsTg0jJhAky7xH94+9VWUbJpuEA2TsjpFI2qoxiTurB6Xz609nBTlGQ/2+hA6co6jGToSTQksVff0GhFTQZ7am1V4d7KNFa68Tbb45EjDGqTBEQK2QqeNdBgia5ZpGi87eMJ/P2rwHKzQG2Nm8q5qYofVnzVry+vVFfu8/foQ/l7Ut7oMrCVB2z5BaXTjTpf1pDkg3I5Ncognd7Z7Lye5/EMVZY1+f8k97jh6Iat"}, {"id": "4403c012440b7fb779b8f2346313143b", "iv": "2okWbiP1FdJG3I42", "ct": "uTlar2KVFVw5gfNn+aRUSYK6tFn816LIbHDuVtM5dJl6iMcXYTOYmqLmhiBVATay+wRgm+gX2y2IYxz8aeyx6D7S4PJCo5InOCc5EAt30liHR2GaAAznhEonfoGebtJydHRprwmdg/0V6POvEgChDLhzexPbAHDf9k86UtrwgWxrDMpQk4V8004Xx91IwBJQMWqZMMNsBaoA1JQLEuXP9CHOJotGXmvgD8RyK/8UfyOkBHboMwDAiJbB44EXozNtYsnFpKwAoBd2FAM="}, {"id": "97c1e2402ff85923064385368bed2487", "iv": "ltZoaYuf6zCs5ufc", "ct": "Rv7rpqYa8adgxt93eyfgpnQ8WmAaJsMMrns/xXURfy3U8eJ5uxLFhqz1L8phPyUhXyOMjILpIiJdkXjm+Yi1BEDBOHL1J7GgsQOXpR+ikqiCyovGHdxcrEvNXqm1oRCA3X3ibrHr61M1Ycy9lrfKRZZv/5QDV2CQYsz5hh+pAphYXIhxRyBVhHmXZoMn+BEnivXYOZMXVHVsT9gsiE8MhvBJw8Ju8X8+hA0Qgq8PbCYLIARs1P6Wagkg2yjnj2PF+JLx9xd7FqEhCIw="}, {"id": "229cf403f1548d32e4baebd9291d9d8b", "iv": "KzLRVWm9BTPf3Bgb", "ct": "8ECCynS35ZBnwhM491ijoyAOYweRLMkMxKvxjbm7Wivfb3WN4dlNtX7V0KzifpjVFzCdnbiye4DW0iyAZqZvs/8rWg8sWWg0KZeWyKQWDRptXtbpS11k/Ge2ip3e1i2+Q1SlRpaCCPGNNtf4Y3+Nk2+ymQqwSEd/wTq5Ts3ALTnWksq0jhPn8mtYAPTFoh2vi+GLNPKnth2DteW1MTVxrbspd+ELghZMLRBk+821GGThmFwN2ql54cxyhZSQVuWV4QiRGyncyl8eDQ=="}, {"id": "f70ac9abcdb3dd628dc979a8447efc87", "iv": "8e/DnG5DjH5aI6wT", "ct": "gruKEphhnXam3AKzJUDAnd9id6B9tU/lGukONe3nA8dz3Oy2upiCEeTKSPcaypUNWQbKgZ4tWszs7fT4q8zvt+0KGC6yVuNXJq8XuxNrBdN8n+mzNkPqy+sjsU2MWDnzKqV/Kv9qX54jsJelU6tspO3BfGPIhKKhx+5EZkmTz23R06vfy56aXRujFozIezcNIxt5OckqUbEkjpNNDgLIPJjOn/6Gcbt15LKsIxSiGlZ+8sTSXY37OfKV7RnfEsT40IaD6F9SXiPVJg=="}, {"id": "9b317647447f7d4127ed426306a94df2", "iv": "woAb5yboj2CwhQ5v", "ct": "LcCzVXVZWQeVEBfVgryPUsF1D3zoA6JDC2hJwZ7uzRUVr4KpKBKR8GzFB+lDgQJByCd7r4E5CLeXWhJdzHvk50Q4tN7+d0PV8jJMrq0xdlxSvPu/SBXDa6NFVQxQAhcrSzktB4AT8eevdvyj+TKnEXbnB9faqsnDDch8510TINgCPILPxVMVg3B3ExwSBNqaA9IZaQ7jc69HkCqKgSLGiNbIYSBdkRCdoASus5H9OABadvS45YgAeZl1He3HhtcGxRoArKcIoujj3JhD"}, {"id": "1a216b478ddd65124b20061569096878", "iv": "yDxbah/1E0Ynt6ot", "ct": "yoRSXVGsIlOi/9bquat1jd+H7/zkqJpKtHXCOMAJt+P7AQOngALPBmpd2ipFI0wXOEum1gc7FFGxyx27SVoX24gNg3oNAplvz1h4LxWOu+NzIGpTaILjoDhqn0nKdOL0AQyklUtQz+yQ8G846ciizNghLNRBRmU7rP67BajQ7qminltjl40MdgZOmTknL9m/AZzh0StxiRy9J/Slgyr+66OK7OeYGwjLcwkKMY34LPauQwQgTjalEoLSWZ4="}, {"id": "003fbcea5023b044d5b72bce0254eb45", "iv": "Ap4eYrNLgqoqoAs3", "ct": "r0xjPdgAK0OeAbLK69aMNz3UcIsSAik7CgcZ1l4iNQxrvOfBacHfvZP6OYQ5l6hU1K7z8Y9xv3+zPIt3YNBEExmNB6io11j6H4YZT1C1WbElB2NAoU2P7bHYaq75e81yDmXJp0MS1Rrs/gZhJ2TVdxJrB4dRXmpEuk468FNHRMV10DfaoZoqRN6eI9KcQCsS/YhXkumwR4MCIrL9PUD4kAk4Cwc90LWd1bzOBr4mTJNczyuDp2c/o2OPZuU="}]};
 
 const enc = new TextEncoder();
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const hex = u8 => [...u8].map(b => b.toString(16).padStart(2, '0')).join('');
 // Solo letras y números, sin distinguir mayúsculas/minúsculas ni espacios, guiones, etc.
 const norm = s => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
-const fmt = x => x.toFixed(2);
+// Redondeo a 2 decimales con mitades hacia arriba (igual que Excel), sin ruido de punto flotante
+const fmt = x => (Math.round((x + 1e-9) * 100) / 100).toFixed(2);
 
 // Escala de 3 colores de Excel (mínimo / mediana / máximo del grupo)
 const RED = [248,105,107], YEL = [255,235,132], GRN = [99,190,123];
@@ -96,12 +98,15 @@ function render(st) {
   const total = done.reduce((a, c) => a + (vals[c.id] || 0), 0);
   const diff = total - maxEval;
   const sc = DATA.scale;
-  html += `<div class="hero" style="background:${scale(diff, sc.min, sc.mid, sc.max)}">
-      <div class="big">${fmt(total)} de ${maxEval} (${fmt(diff)})</div>
-      <div class="cap">Acumulado sobre el ${maxEval}% evaluado hasta el momento (entre paréntesis, puntos perdidos)</div>
+  const full = maxEval >= 100;
+  // Nota redondeada: viene de la columna "Redon." del Excel
+  const red = (st.red == null) ? null : Number(st.red).toFixed(2);
+  html += `<div class="hero">
+      <div class="big">${fmt(total)} de ${maxEval}${full && red !== null ? ' (' + red + ')' : ''}</div>
+      <div class="cap">${full ? 'Nota final del curso (escala de 0 a 100). Entre paréntesis, la nota redondeada (escala de 0 a 10).' : 'Acumulado sobre el ' + maxEval + '% evaluado hasta el momento'}</div>
     </div>
-    <div class="bar"><i style="width:${maxEval}%"></i></div>
-    <div class="barcap">${maxEval}% del curso evaluado · ${100 - maxEval}% pendiente</div>
+    ${full ? '' : `<div class="bar"><i style="width:${maxEval}%"></i></div>
+    <div class="barcap">${maxEval}% del curso evaluado · ${100 - maxEval}% pendiente</div>`}
     <table><thead><tr><th>Rubro</th><th class="n">Valor</th><th class="n">Obtenido</th></tr></thead><tbody>`;
   let lastGroup = null;
   for (const c of comps) {
@@ -111,12 +116,13 @@ function render(st) {
       html += `<tr class="pend"><td>${esc(c.label)}</td><td class="n">${c.max}</td><td class="n">Pendiente</td></tr>`;
       continue;
     }
-    const det = (st.det && st.det[c.id]) ? `<span class="det">${st.det[c.id].map((x, i) => `#${i + 1}: ${fmt(x)}`).join(' · ')}</span>` : '';
+    const det = (st.det && st.det[c.id]) ? `<span class="det">${st.det[c.id].map(([l, x]) => `${esc(l)}: ${x == null ? '—' : fmt(x)}`).join(' · ')}${c.note ? '<br>' + esc(c.note) : ''}</span>` : '';
     html += `<tr><td>${esc(c.label)}${det}</td><td class="n">${c.max}</td>
       <td class="n"><span class="chip" style="background:${scale(v / c.max, 0, 0.5, 1)}">${fmt(v)}</span></td></tr>`;
   }
   html += `</tbody></table>
-    <p class="foot">Información de carácter informativo. La nota oficial es la que se registra en el sistema institucional.${DATA.updated ? ' Actualizado: ' + esc(DATA.updated) + '.' : ''}</p>`;
+    <p class="foot">Información de carácter informativo. La nota oficial es la que se registra en el sistema institucional.${DATA.updated ? ' Actualizado: ' + esc(DATA.updated) + '.' : ''}</p>
+    <p class="foot small">Redondeo de la nota final (Reglamento de Régimen Académico Estudiantil, art. 25): la calificación final debe redondearse a la unidad o media unidad más próxima. En casos intermedios, es decir, cuando los decimales sean exactamente coma veinticinco (,25) o coma setenta y cinco (,75), deberá redondearse hacia la media unidad o unidad superior más próxima. La calificación final de siete (7,0) es la mínima para aprobar un curso.</p>`;
   return html;
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
